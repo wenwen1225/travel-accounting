@@ -2759,3 +2759,77 @@
 @media (max-width:899px) {
   #bottomNav #wensSpaceSidebarLink {display:none!important;}
 }
+
+
+/* My trips: year library. The trip data, cloud sync and mobile create action are unchanged. */
+#page-home .home-header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+#page-home .home-create-desktop{display:none;}
+#page-home > #tripList{display:block;min-width:0;}
+#page-home .home-year-group{min-width:0;margin:0 0 24px;}
+#page-home .home-year-group:last-child{margin-bottom:0;}
+#page-home .home-year-heading{
+  display:flex;align-items:baseline;gap:11px;margin:0 0 12px;
+  padding:0 2px 10px;border-bottom:1px solid #e8e0f0;
+}
+#page-home .home-year-heading h2{margin:0;font-size:20px;line-height:1.3;font-weight:850;color:#453566;letter-spacing:-.3px;}
+#page-home .home-year-heading span{font-size:12px;color:var(--muted);font-weight:600;}
+#page-home .home-year-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
+#page-home #tripList .home-year-trip{
+  min-width:0;height:auto;min-height:0;margin:0;padding:18px;
+  border:1px solid #e6dff0;border-radius:18px;background:white;
+  box-shadow:0 4px 16px rgba(84,63,128,.055);cursor:pointer;
+  transition:border-color .15s,box-shadow .15s;
+}
+#page-home #tripList .home-year-trip:hover{border-color:#bda9e9;box-shadow:0 7px 24px rgba(84,63,128,.10);}
+#page-home #tripList .home-year-trip:focus-visible{outline:3px solid #a78bfa;outline-offset:3px;}
+#page-home .home-trip-main,#page-home .home-trip-finance{min-width:0;}
+#page-home .home-year-trip .trip-head{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;}
+#page-home .home-year-trip h3{font-size:18px;line-height:1.4;overflow-wrap:anywhere;min-width:0;}
+#page-home .home-year-trip .trip-card-tags{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px;}
+#page-home .home-year-trip .trip-status,#page-home .home-year-trip .mini-tag{padding:5px 8px;font-size:11px;}
+#page-home .home-year-trip .home-trip-dates{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;line-height:1.5;margin:9px 0 0;
+  font-size:13px;
+}
+#page-home .home-trip-date,#page-home .home-trip-duration{white-space:nowrap;}
+#page-home .home-trip-date-separator{color:#9b92a9;}
+#page-home .home-trip-duration{background:#f6f2fc;color:#7d66b3;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700;}
+#page-home .home-year-trip .trip-home-meta{margin-top:9px;gap:5px 12px;}
+#page-home .home-trip-finance{margin-top:15px;border-top:1px solid #f0ebf6;padding-top:11px;}
+#page-home #tripList .home-year-trip .amount{margin:0;font-size:26px;line-height:1.25;overflow-wrap:anywhere;}
+#page-home .home-year-trip .trip-local-total{margin-top:4px;line-height:1.4;overflow-wrap:anywhere;}
+@media(min-width:760px){
+  #page-home .home-year-grid{gap:13px;}
+  #page-home .home-year-heading h2{font-size:22px;}
+  #page-home #tripList .home-year-trip{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.34fr);align-items:center;gap:18px;padding:19px 22px;}
+  #page-home .home-year-trip .trip-head{justify-content:flex-start;align-items:center;}
+  #page-home .home-trip-finance{
+    margin:0;border-top:0;border-left:1px solid #eee8f4;padding:7px 0 7px 18px;text-align:right;
+  }
+  #page-home #tripList .home-year-trip .amount{font-size:27px;}
+}
+@media(min-width:900px){
+  #page-home.active{display:block;padding:0 30px 34px;min-width:0;}
+  #page-home > .top{margin:0 -30px;padding:25px 30px 21px;border-bottom:1px solid #ece5f3;}
+  #page-home .title-wrap{min-width:0;}
+  #page-home .home-create-desktop{display:inline-flex;width:auto;align-items:center;justify-content:center;white-space:nowrap;min-height:42px;padding:10px 18px;border-radius:12px;margin:0;}
+  #page-home:has(.home-create-desktop) > .fab{display:none;}
+  #page-home > .home-sync-wrap{margin:0;padding:16px 0 4px;}
+  #page-home .home-sync-status{min-height:0;padding:12px 16px;border-radius:13px;}
+  #page-home .home-sync-copy{min-width:0;flex:1;}
+  #page-home #homeSyncQueueRows:empty{display:none!important;}
+  #page-home > #tripList{margin:0;padding:19px 0 0;width:100%;}
+  #page-home .home-year-group{margin-bottom:25px;}
+  #page-home .home-year-heading{margin-bottom:13px;}
+  #page-home .home-year-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,510px),1fr));gap:14px;}
+}
+@media(min-width:900px) and (max-width:1099px){
+  #page-home.active{padding-inline:22px;}
+  #page-home > .top{margin-inline:-22px;padding-inline:22px;}
+}
+@media(max-width:759px){
+  #page-home .home-year-group{margin-bottom:21px;}
+  #page-home .home-year-heading{padding-bottom:8px;}
+  #page-home .home-year-trip .trip-head{display:block;}
+  #page-home .home-year-trip .trip-card-tags{margin-top:8px;}
+}
