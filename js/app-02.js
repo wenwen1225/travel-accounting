@@ -62,9 +62,18 @@ function tripDayProgressText(trip){
   return `第 ${currentDay} 天／共 ${totalDays} 天`;
 }
 
+// Display-only home library. Sort a copy, never mutate state.trips or its records.
+function homeTripEscape(value){
+  return String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function homeTripStartDate(trip){
+  const date=normalizeTripDateValue(trip.start);
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '';
+}
 function renderHome(){
   updateHomeSyncStatus();
   const box = document.getElementById('tripList');
+  if(!box) return;
   if(!state.trips.length){
     box.innerHTML = `
       <div class="card empty">
@@ -73,7 +82,14 @@ function renderHome(){
       </div>`;
     return;
   }
-  box.innerHTML = state.trips.map(t=>{
+  const ordered=[...state.trips].sort((a,b)=>homeTripStartDate(b).localeCompare(homeTripStartDate(a)));
+  const groups=new Map();
+  for(const trip of ordered){
+    const year=homeTripStartDate(trip).slice(0,4)||'unknown';
+    if(!groups.has(year)) groups.set(year,[]);
+    groups.get(year).push(trip);
+  }
+  const renderCard=t=>{
     const all = [...(t.expenses||[]), ...(t.pretrip||[])];
     const total = all.reduce((s,x)=>s+Number(x.twd||0),0);
     const totalForeign = all.reduce((s,x)=>s+Number(x.foreign||0),0);
@@ -88,29 +104,52 @@ function renderHome(){
       x.twd === null || x.twd === '' || Number(x.twd) === 0
     ).length;
     const dayProgress=tripDayProgressText(t);
+    const duration=tripDurationText(t.start,t.end);
+    const start=dateWithWeekday(t.start), end=dateWithWeekday(t.end);
     return `
-      <div class="card trip-card" onclick="openTrip('${t.id}')">
-        <div class="trip-head">
-          <div>
-            <h3>${t.name}</h3>
-            <p>${dateWithWeekday(t.start)} ～ ${dateWithWeekday(t.end)} · ${tripDurationText(t.start,t.end)}</p>
+      <article class="card trip-card home-year-trip" role="button" tabindex="0" data-home-trip-id="${homeTripEscape(t.id)}" aria-label="${homeTripEscape(t.name)}，查看旅行">
+        <div class="home-trip-main">
+          <div class="trip-head">
+            <h3>${homeTripEscape(t.name)}</h3>
+            <div class="trip-card-tags">
+              <span class="trip-status ${status.className}">${status.label}</span>
+              <span class="mini-tag">${homeTripEscape(t.currency)} / TWD</span>
+            </div>
           </div>
-          <div class="trip-card-tags">
-            <span class="trip-status ${status.className}">${status.label}</span>
-            <span class="mini-tag">${t.currency} / TWD</span>
+          <p class="home-trip-dates">
+            ${start ? `<span class="home-trip-date">${homeTripEscape(start)}</span>` : ''}
+            ${start && end ? '<span class="home-trip-date-separator">～</span>' : ''}
+            ${end ? `<span class="home-trip-date">${homeTripEscape(end)}</span>` : ''}
+            ${!start && !end ? '<span>日期未完整</span>' : ''}
+            ${duration ? `<span class="home-trip-duration">${homeTripEscape(duration)}</span>` : ''}
+          </p>
+          <div class="sub trip-home-meta">
+            <span>${recordCount} 筆紀錄</span>
+            ${pendingTwdCount ? `<span class="trip-home-pending">待補台幣 ${pendingTwdCount} 筆</span>` : ''}
+            ${dayProgress ? `<span>${dayProgress}</span>` : ''}
           </div>
         </div>
-        <div class="amount">${fmtMoney(total,'TWD')}</div>
-        <div class="trip-local-total">
-          ${t.currency} ${new Intl.NumberFormat().format(totalForeign)}
+        <div class="home-trip-finance">
+          <div class="amount">${fmtMoney(total,'TWD')}</div>
+          <div class="trip-local-total">${homeTripEscape(t.currency)} ${new Intl.NumberFormat().format(totalForeign)}</div>
         </div>
-        <div class="sub trip-home-meta">
-          <span>${recordCount} 筆紀錄</span>
-          ${pendingTwdCount ? `<span class="trip-home-pending">待補台幣 ${pendingTwdCount} 筆</span>` : ''}
-          ${dayProgress ? `<span>${dayProgress}</span>` : ''}
-        </div>
-      </div>`;
-  }).join('');
+      </article>`;
+  };
+  box.innerHTML=Array.from(groups,([year,trips])=>`
+    <section class="home-year-group" aria-labelledby="home-year-${year}">
+      <div class="home-year-heading">
+        <h2 id="home-year-${year}">${year==='unknown'?'日期未完整':year+' 年'}</h2>
+        <span>${trips.length} 趟旅行</span>
+      </div>
+      <div class="home-year-grid">${trips.map(renderCard).join('')}</div>
+    </section>`).join('');
+  for(const card of box.querySelectorAll('[data-home-trip-id]')){
+    const open=()=>openTrip(card.dataset.homeTripId);
+    card.addEventListener('click',open);
+    card.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}
+    });
+  }
 }
 
 function goHome(){
