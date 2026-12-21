@@ -6,7 +6,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>旅遊記帳 Travel Ledger</title>
-  <link rel="stylesheet" href="css/style.css?v=20261025-wens-sidebar" />
+  <link rel="stylesheet" href="css/style.css?v=20261221-year-library" />
 </head>
 <body>
 <div class="app">
@@ -24,7 +24,10 @@
         <h1>我的旅行</h1>
         <p>旅遊記帳，不再漏掉每一筆消費</p>
       </div>
-      <button class="pill" onclick="goSettings()">設定</button>
+      <div class="home-header-actions">
+        <button class="pill" type="button" onclick="goSettings()">設定</button>
+        <button class="primary home-create-desktop" type="button" onclick="openCreateTrip()">＋ 建立新旅行</button>
+      </div>
     </div>
     <!-- Wen's Space: shown only on the trip-list home page -->
     <div style="margin:12px 0 0;padding:0 16px;">
@@ -854,7 +857,7 @@
   </div>
 </div>
 <script src="app-01.js?v=63"></script>
-<script src="app-02.js?v=60"></script>
+<script src="app-02.js?v=61-year-library"></script>
 <script src="app-03.js?v=61"></script>
 <script src="app-04.js?v=58"></script>
 <script src="app-05.js?v=69"></script>
